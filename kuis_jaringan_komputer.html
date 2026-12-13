@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Acak Jaringan Komputer (79 Soal)</title>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #1e293b;
+      --success: #16a34a;
+      --error: #dc2626;
+      --warning: #d97706;
+      --chart-1: #2563eb;
+      --chart-2: #7c3aed;
+      --chart-3: #0d9488;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --success: #22c55e;
+      --error: #f87171;
+      --warning: #f59e0b;
+      --chart-1: #60a5fa;
+      --chart-2: #a78bfa;
+      --chart-3: #2dd4bf;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .stack-5 > * + * { margin-top: 18px; }
+    .stack-4 > * + * { margin-top: 14px; }
+    .stack-3 > * + * { margin-top: 10px; }
+    .stack-2 > * + * { margin-top: 8px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-top { align-items: flex-start; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (min-width: 600px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .card { padding: 24px; }
+    }
+    .muted { color: var(--muted-foreground); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-lg { font-size: 17px; }
+    .text-xl { font-size: 22px; }
+    .bold { font-weight: 700; }
+    .semibold { font-weight: 600; }
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-foreground);
+      margin-bottom: 8px;
+    }
+    .divider { border-top: 1px solid var(--border); padding-top: 14px; }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 140ms ease, opacity 140ms ease, background-color 140ms ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--primary); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+    .btn-full { width: 100%; padding: 12px 16px; font-size: 14px; border-radius: 12px; }
+
+    .choice-card {
+      text-align: left;
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .choice-card:hover { border-color: var(--primary); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-muted { background: var(--secondary); color: var(--secondary-foreground); border-color: var(--border); border-radius: 6px; }
+    .badge-tcp { background: color-mix(in srgb, var(--chart-1) 15%, transparent); color: var(--chart-1); border-color: color-mix(in srgb, var(--chart-1) 40%, transparent); }
+    .badge-uts { background: color-mix(in srgb, var(--chart-2) 15%, transparent); color: var(--chart-2); border-color: color-mix(in srgb, var(--chart-2) 40%, transparent); }
+    .badge-transport { background: color-mix(in srgb, var(--chart-3) 15%, transparent); color: var(--chart-3); border-color: color-mix(in srgb, var(--chart-3) 40%, transparent); }
+
+    .tint-primary { background: color-mix(in srgb, var(--primary) 12%, transparent) !important; border-color: var(--primary) !important; }
+    .tint-success { background: color-mix(in srgb, var(--success) 13%, transparent) !important; border-color: var(--success) !important; }
+    .tint-error { background: color-mix(in srgb, var(--error) 13%, transparent) !important; border-color: var(--error) !important; }
+    .tint-warning { background: color-mix(in srgb, var(--warning) 14%, transparent) !important; border-color: var(--warning) !important; }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn:active:not(:disabled) { transform: scale(0.996); }
+    .opt-btn.dimmed { opacity: 0.58; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-letter.is-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .opt-letter.is-success { background: var(--success); border-color: var(--success); color: #ffffff; }
+    .opt-letter.is-error { background: var(--error); border-color: var(--error); color: #ffffff; }
+    .opt-text { flex: 1; font-size: 14px; line-height: 1.55; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 200ms ease;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      max-height: 196px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    @media (min-width: 600px) {
+      .nav-grid { grid-template-columns: repeat(10, 1fr); }
+    }
+    .nav-cell {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .nav-cell.is-current { outline: 2px solid var(--primary); outline-offset: 1px; font-weight: 700; }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .stat-box {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+      background: var(--background);
+    }
+    .review-card {
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--background);
+    }
+    .history-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .v-sep { width: 1px; height: 28px; background: var(--border); }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .check-label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-size: 13px; }
+    .check-label input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="app" class="container"></div>
+
+  <script>
+    const QUESTION_BANK = [
+      // ==================== TCP (50 SOAL) ====================
+      {
+        id: "TCP-01",
+        categories: ["tcp"],
+        sourceLabel: "TCP #1",
+        question: "Mengapa TCP menggunakan mekanisme acknowledgment (ACK)?",
+        options: [
+          "Untuk mengonfirmasi bahwa data telah diterima.",
+          "Untuk mengubah ukuran data menjadi lebih kecil.",
+          "Untuk mempercepat proses pembentukan alamat MAC.",
+          "Untuk menentukan alamat IP penerima."
+        ],
+        answer: 0,
+        explanation: "Acknowledgment (ACK) digunakan oleh penerima untuk memberi tahu pengirim bahwa segmen data telah berhasil diterima, sehingga mendukung keandalan transmisi TCP."
+      },
+      {
+        id: "TCP-02",
+        categories: ["tcp"],
+        sourceLabel: "TCP #2",
+        question: "Mengapa TCP perlu memperkirakan nilai RTT?",
+        options: [
+          "Untuk menentukan ukuran alamat IP.",
+          "Untuk menentukan nomor port.",
+          "Untuk mengubah protokol TCP menjadi UDP.",
+          "Untuk menentukan waktu timeout yang sesuai ketika menunggu ACK."
+        ],
+        answer: 3,
+        explanation: "Estimasi RTT (EstimatedRTT dan DevRTT) digunakan TCP untuk menghitung TimeoutInterval yang tepat: cukup lama agar tidak terjadi retransmission prematur, namun cukup cepat untuk mendeteksi paket hilang."
+      },
+      {
+        id: "TCP-03",
+        categories: ["tcp"],
+        sourceLabel: "TCP #3",
+        question: "Apa yang dimaksud dengan Round Trip Time (RTT)?",
+        options: [
+          "Waktu yang diperlukan untuk mengirim data dari satu server ke server lain tanpa balasan.",
+          "Waktu yang dibutuhkan suatu paket untuk sampai ke tujuan dan responsnya kembali ke pengirim.",
+          "Waktu yang diperlukan untuk membentuk alamat IP.",
+          "Waktu yang diperlukan untuk mengirim seluruh file."
+        ],
+        answer: 1,
+        explanation: "Round Trip Time (RTT) adalah total waktu perjalanan pulang-pergi dari saat paket dikirim hingga balasan (ACK/respons) diterima kembali oleh pengirim."
+      },
+      {
+        id: "TCP-04",
+        categories: ["tcp"],
+        sourceLabel: "TCP #4",
+        question: "Jika EstimatedRTT sebelumnya adalah 100 ms, SampleRTT terbaru adalah 120 ms, dan nilai alpha = 0,125, berapakah EstimatedRTT yang baru? Gunakan rumus EstimatedRTT baru = (1 - alpha) x EstimatedRTT lama + alpha x SampleRTT.",
+        options: [
+          "120 ms.",
+          "110 ms.",
+          "100 ms.",
+          "102,5 ms."
+        ],
+        answer: 3,
+        explanation: "EstimatedRTT baru = (1 - 0,125) × 100 + 0,125 × 120 = 0,875 × 100 + 15 = 87,5 + 15 = 102,5 ms."
+      },
+      {
+        id: "TCP-05",
+        categories: ["tcp"],
+        sourceLabel: "TCP #5",
+        question: "Pada algoritma TCP Slow Start, bagaimana pertumbuhan Congestion Window secara umum pada awal koneksi?",
+        options: [
+          "Bertambah secara eksponensial, kira-kira menjadi dua kali lipat setiap RTT.",
+          "Berkurang setengah setiap RTT.",
+          "Selalu bernilai nol.",
+          "Tidak mengalami perubahan sama sekali."
+        ],
+        answer: 0,
+        explanation: "Meskipun namanya Slow Start, cwnd dimulai dari nilai kecil (misalnya 1 MSS) lalu bertambah 1 MSS untuk setiap ACK yang diterima, sehingga nilainya berlipat ganda (eksponensial) setiap RTT."
+      },
+      {
+        id: "TCP-06",
+        categories: ["tcp"],
+        sourceLabel: "TCP #6",
+        question: "Apa yang dimaksud dengan SampleRTT?",
+        options: [
+          "Jumlah segmen yang dikirim dalam satu detik.",
+          "Waktu untuk menghapus seluruh koneksi TCP.",
+          "Waktu pengukuran RTT dari satu sampel pengiriman segmen hingga acknowledgment diterima.",
+          "Waktu untuk menentukan alamat server."
+        ],
+        answer: 2,
+        explanation: "SampleRTT adalah hasil pengukuran aktual waktu antara pengiriman satu segmen TCP tertentu sampai ACK untuk segmen tersebut diterima."
+      },
+      {
+        id: "TCP-07",
+        categories: ["tcp"],
+        sourceLabel: "TCP #7",
+        question: "Apa fungsi DevRTT dalam perhitungan timeout TCP?",
+        options: [
+          "Menghitung jumlah port yang digunakan.",
+          "Mengukur variasi atau penyimpangan SampleRTT terhadap EstimatedRTT.",
+          "Menghitung ukuran segmen TCP.",
+          "Menentukan alamat IP penerima."
+        ],
+        answer: 1,
+        explanation: "DevRTT memperkirakan seberapa besar fluktuasi (deviasi) SampleRTT dari EstimatedRTT, lalu dijadikan margin keamanan (4 × DevRTT) pada perhitungan TimeoutInterval."
+      },
+      {
+        id: "TCP-08",
+        categories: ["tcp"],
+        sourceLabel: "TCP #8",
+        question: "Flow control pada TCP terutama dilakukan dengan menggunakan ...",
+        options: [
+          "Round Trip Time.",
+          "Receiver Window.",
+          "Congestion Window.",
+          "Sequence Number."
+        ],
+        answer: 1,
+        explanation: "TCP flow control mengandalkan nilai Receiver Window (rwnd) yang dikirim penerima di header TCP untuk memberi tahu sisa ruang buffer yang tersedia."
+      },
+      {
+        id: "TCP-09",
+        categories: ["tcp"],
+        sourceLabel: "TCP #9",
+        question: "Apa dampak yang dapat terjadi ketika jaringan mengalami congestion?",
+        options: [
+          "Waktu pengiriman selalu menjadi lebih cepat.",
+          "Seluruh paket langsung sampai tanpa delay.",
+          "Terjadinya peningkatan delay dan kemungkinan kehilangan paket.",
+          "Kapasitas jaringan bertambah secara otomatis."
+        ],
+        answer: 2,
+        explanation: "Ketika jaringan padat (congestion), antrean di router memanjang sehingga queuing delay meningkat dan buffer router dapat penuh menyebabkan packet loss."
+      },
+      {
+        id: "TCP-10",
+        categories: ["tcp"],
+        sourceLabel: "TCP #10",
+        question: "Berapa ukuran minimum header TCP tanpa menggunakan opsi tambahan?",
+        options: [
+          "20 byte.",
+          "16 byte.",
+          "8 byte.",
+          "32 byte."
+        ],
+        answer: 0,
+        explanation: "Header TCP standar tanpa field Options memiliki ukuran tetap minimum 20 byte (5 baris × 32 bit), sedangkan header UDP hanya 8 byte."
+      },
+      {
+        id: "TCP-11",
+        categories: ["tcp"],
+        sourceLabel: "TCP #11",
+        question: "Field Window Size pada header TCP digunakan untuk ...",
+        options: [
+          "Menginformasikan kapasitas penerimaan data yang masih tersedia pada penerima.",
+          "Menentukan kecepatan prosesor penerima.",
+          "Menunjukkan jumlah koneksi TCP.",
+          "Menunjukkan ukuran file yang dikirim."
+        ],
+        answer: 0,
+        explanation: "Field Receive Window (Window Size) di header TCP memberi tahu pengirim berapa byte ruang buffer yang masih sanggup diterima oleh penerima."
+      },
+      {
+        id: "TCP-12",
+        categories: ["tcp"],
+        sourceLabel: "TCP #12",
+        question: "Apa yang dimaksud dengan cumulative acknowledgment pada TCP?",
+        options: [
+          "ACK yang menunjukkan jumlah segmen yang belum dikirim.",
+          "ACK yang mengonfirmasi bahwa seluruh byte sebelum nomor ACK telah diterima secara berurutan.",
+          "ACK yang hanya mengonfirmasi satu alamat IP.",
+          "ACK yang mengonfirmasi seluruh koneksi jaringan."
+        ],
+        answer: 1,
+        explanation: "Pada cumulative ACK, nomor ACK N menandakan bahwa semua byte hingga N-1 telah diterima secara lengkap dan berurutan."
+      },
+      {
+        id: "TCP-13",
+        categories: ["tcp"],
+        sourceLabel: "TCP #13",
+        question: "Apa perbedaan utama antara TCP dan UDP?",
+        options: [
+          "UDP menjamin pengiriman data, sedangkan TCP tidak.",
+          "TCP berorientasi koneksi, sedangkan UDP tidak berorientasi koneksi.",
+          "TCP tidak menggunakan port, sedangkan UDP menggunakan port.",
+          "TCP hanya digunakan untuk komunikasi video."
+        ],
+        answer: 1,
+        explanation: "TCP bersifat connection-oriented (memerlukan handshake dan menjamin keandalan), sedangkan UDP bersifat connectionless (tanpa pembentukan koneksi)."
+      },
+      {
+        id: "TCP-14",
+        categories: ["tcp"],
+        sourceLabel: "TCP #14",
+        question: "Mengapa proses penutupan koneksi TCP umumnya menggunakan empat segmen?",
+        options: [
+          "Karena kedua arah komunikasi dapat ditutup secara terpisah dan masing-masing pihak mengirimkan konfirmasi.",
+          "Karena TCP harus mengirimkan empat file.",
+          "Karena TCP membutuhkan empat router untuk memutuskan koneksi.",
+          "Karena setiap koneksi memiliki empat alamat IP."
+        ],
+        answer: 0,
+        explanation: "Koneksi TCP bersifat full-duplex, sehingga masing-masing sisi menutup arah pengirimannya sendiri dengan FIN lalu dibalas ACK (FIN, ACK, FIN, ACK = 4 segmen)."
+      },
+      {
+        id: "TCP-15",
+        categories: ["tcp"],
+        sourceLabel: "TCP #15",
+        question: "Segmen TCP terdiri atas dua bagian utama, yaitu ...",
+        options: [
+          "IP address dan MAC address.",
+          "Source dan destination network.",
+          "Checksum dan alamat fisik.",
+          "Header dan data."
+        ],
+        answer: 3,
+        explanation: "Setiap segmen TCP tersusun atas dua bagian utama: Header TCP (informasi kontrol seperti port, sequence number, ACK, flags, window) dan Data (payload aplikasi)."
+      },
+      {
+        id: "TCP-16",
+        categories: ["tcp"],
+        sourceLabel: "TCP #16",
+        question: "Apa yang dimaksud dengan Reliable Data Transfer?",
+        options: [
+          "Mekanisme untuk mengirim data tanpa acknowledgment.",
+          "Mekanisme untuk memperbesar ukuran file.",
+          "Mekanisme yang memastikan data dikirim tanpa menggunakan jaringan.",
+          "Mekanisme untuk memastikan data diterima dengan benar dan sesuai urutan."
+        ],
+        answer: 3,
+        explanation: "Reliable Data Transfer (RDT) memastikan data sampai ke tujuan tanpa korupsi, tanpa hilang, tanpa duplikasi, dan sesuai urutan pengiriman."
+      },
+      {
+        id: "TCP-17",
+        categories: ["tcp"],
+        sourceLabel: "TCP #17",
+        question: "Apa yang dimaksud dengan Congestion Window (cwnd)?",
+        options: [
+          "Jumlah seluruh router pada jaringan.",
+          "Batas jumlah data yang dapat dikirim oleh pengirim tetapi belum di-ACK, berdasarkan mekanisme congestion control.",
+          "Ukuran maksimum header TCP.",
+          "Ukuran buffer pada komputer penerima."
+        ],
+        answer: 1,
+        explanation: "Congestion Window (cwnd) adalah variabel di sisi pengirim yang membatasi jumlah data unacknowledged di jaringan demi mencegah kemacetan."
+      },
+      {
+        id: "TCP-18",
+        categories: ["tcp"],
+        sourceLabel: "TCP #18",
+        question: "Apa fungsi flag FIN pada TCP?",
+        options: [
+          "Menandakan bahwa perangkat ingin mengakhiri pengiriman data dalam satu arah koneksi.",
+          "Memulai proses pembentukan koneksi.",
+          "Mengirimkan ulang segmen yang hilang.",
+          "Mengatur kapasitas buffer penerima."
+        ],
+        answer: 0,
+        explanation: "Flag FIN (Finish) dikirim saat suatu host selesai mengirim data dan ingin menutup saluran pengiriman pada arah tersebut."
+      },
+      {
+        id: "TCP-19",
+        categories: ["tcp"],
+        sourceLabel: "TCP #19",
+        question: "Apa yang terjadi jika Receiver Window bernilai 0?",
+        options: [
+          "Penerima menginformasikan bahwa untuk sementara tidak tersedia ruang buffer untuk menerima data baru.",
+          "Pengirim harus terus mengirim data dalam jumlah besar.",
+          "Pengirim mengganti protokol menjadi UDP.",
+          "Koneksi TCP langsung terputus."
+        ],
+        answer: 0,
+        explanation: "Nilai rwnd = 0 menandakan buffer penerima sedang penuh, sehingga pengirim menahan pengiriman data baru (hanya mengirim segmen probe kecil secara berkala untuk mengecek apakah buffer sudah kosong kembali)."
+      },
+      {
+        id: "TCP-20",
+        categories: ["tcp"],
+        sourceLabel: "TCP #20",
+        question: "Apa perbedaan mendasar antara Flow Control dan Congestion Control dalam konteks pihak yang dilindungi?",
+        options: [
+          "Flow Control memperhatikan kemampuan receiver, sedangkan Congestion Control memperhatikan kondisi jaringan.",
+          "Congestion Control hanya memperhatikan kapasitas buffer receiver.",
+          "Keduanya hanya melindungi sender.",
+          "Flow Control hanya digunakan pada router."
+        ],
+        answer: 0,
+        explanation: "Flow Control melindungi penerima agar buffernya tidak meluap (berbasis rwnd), sedangkan Congestion Control melindungi jaringan/router dari kemacetan (berbasis cwnd)."
+      },
+      {
+        id: "TCP-21",
+        categories: ["tcp"],
+        sourceLabel: "TCP #21",
+        question: "Apa fungsi dari Acknowledgment Number pada TCP?",
+        options: [
+          "Menunjukkan jumlah data yang dikirim oleh sender.",
+          "Menunjukkan nomor byte berikutnya yang diharapkan diterima.",
+          "Menunjukkan jumlah koneksi yang sedang aktif.",
+          "Menentukan ukuran header IP."
+        ],
+        answer: 1,
+        explanation: "Acknowledgment Number berisi nomor urut byte berikutnya yang diharapkan diterima oleh pihak penerima dari pengirim."
+      },
+      {
+        id: "TCP-22",
+        categories: ["tcp"],
+        sourceLabel: "TCP #22",
+        question: "Apa fungsi dari field Source Port pada header TCP?",
+        options: [
+          "Menunjukkan nomor port aplikasi pengirim.",
+          "Menunjukkan ukuran data yang dikirim.",
+          "Menunjukkan alamat IP pengirim.",
+          "Menunjukkan nomor urutan paket IP."
+        ],
+        answer: 0,
+        explanation: "Source Port mengidentifikasi proses/aplikasi di perangkat pengirim yang mengirimkan segmen, sekaligus menentukan ke mana balasan harus dikembalikan."
+      },
+      {
+        id: "TCP-23",
+        categories: ["tcp"],
+        sourceLabel: "TCP #23",
+        question: "Dalam TCP Reno klasik, apa yang umumnya dilakukan ketika pengirim menerima tiga duplicate ACK?",
+        options: [
+          "Menghapus seluruh koneksi.",
+          "Mengatur Receiver Window menjadi nol.",
+          "Menghentikan pengiriman data selamanya.",
+          "Menjalankan Fast Retransmit dan memasuki mekanisme Fast Recovery."
+        ],
+        answer: 3,
+        explanation: "Pada TCP Reno, penerimaan 3 duplicate ACK dianggap sinyal kehilangan paket ringan: pengirim langsung mengirim ulang segmen hilang (Fast Retransmit), memotong cwnd menjadi setengah, dan masuk ke fase Fast Recovery."
+      },
+      {
+        id: "TCP-24",
+        categories: ["tcp"],
+        sourceLabel: "TCP #24",
+        question: "Apa fungsi dari field Destination Port?",
+        options: [
+          "Menghitung jumlah paket yang hilang.",
+          "Menentukan alamat MAC pengirim.",
+          "Menentukan aplikasi atau layanan tujuan pada perangkat penerima.",
+          "Mengukur waktu perjalanan paket."
+        ],
+        answer: 2,
+        explanation: "Destination Port digunakan oleh lapisan transport penerima (demultiplexing) untuk menyerahkan segmen ke socket/aplikasi tujuan yang tepat."
+      },
+      {
+        id: "TCP-25",
+        categories: ["tcp"],
+        sourceLabel: "TCP #25",
+        question: "Apa tujuan dari fase Congestion Avoidance?",
+        options: [
+          "Memutus koneksi TCP.",
+          "Meningkatkan Congestion Window secara lebih perlahan untuk menghindari congestion.",
+          "Mengirim data tanpa menggunakan ACK.",
+          "Mengubah TCP menjadi UDP."
+        ],
+        answer: 1,
+        explanation: "Setelah cwnd melewati ssthresh, Congestion Avoidance menaikkan cwnd secara linear (~1 MSS per RTT) agar kapasitas jaringan bertambah hati-hati tanpa memicu kemacetan."
+      },
+      {
+        id: "TCP-26",
+        categories: ["tcp"],
+        sourceLabel: "TCP #26",
+        question: "Field Sequence Number pada TCP berfungsi untuk ...",
+        options: [
+          "Menunjukkan nomor port tujuan.",
+          "Menghitung waktu pengiriman data.",
+          "Menunjukkan nomor urut byte pertama dari data dalam segmen TCP.",
+          "Menentukan alamat IP penerima."
+        ],
+        answer: 2,
+        explanation: "TCP melihat data sebagai aliran byte (byte stream), sehingga Sequence Number mencatat nomor urut byte pertama dalam payload segmen tersebut."
+      },
+      {
+        id: "TCP-27",
+        categories: ["tcp"],
+        sourceLabel: "TCP #27",
+        question: "Apa yang dilakukan TCP ketika segmen yang dikirim tidak mendapatkan ACK hingga waktu timeout?",
+        options: [
+          "Mengirim ulang segmen yang dianggap hilang.",
+          "Mengubah koneksi menjadi UDP.",
+          "Menghapus seluruh data penerima.",
+          "Mengabaikan segmen tersebut secara permanen."
+        ],
+        answer: 0,
+        explanation: "Jika timer habis (timeout) sebelum ACK diterima, TCP mengasumsikan segmen hilang dan melakukan retransmission (mengirim ulang segmen tersebut)."
+      },
+      {
+        id: "TCP-28",
+        categories: ["tcp"],
+        sourceLabel: "TCP #28",
+        question: "Manakah karakteristik utama dari protokol TCP?",
+        options: [
+          "Tidak menggunakan mekanisme acknowledgment.",
+          "Tidak menjamin urutan pengiriman data.",
+          "Menyediakan pengiriman data yang reliable dan berurutan.",
+          "Tidak membutuhkan koneksi antara pengirim dan penerima."
+        ],
+        answer: 2,
+        explanation: "TCP adalah protokol transport yang connection-oriented, reliable (memakai ACK, checksum, retransmission), dan menjamin data diterima secara berurutan."
+      },
+      {
+        id: "TCP-29",
+        categories: ["tcp"],
+        sourceLabel: "TCP #29",
+        question: "Apa yang dimaksud dengan Fast Retransmit?",
+        options: [
+          "Pengiriman seluruh file dari awal ketika terjadi kesalahan.",
+          "Pengiriman data tanpa menggunakan sequence number.",
+          "Pengiriman ulang segmen yang diduga hilang setelah menerima tiga duplicate ACK.",
+          "Penghentian koneksi secara langsung setelah menerima satu ACK."
+        ],
+        answer: 2,
+        explanation: "Fast Retransmit memungkinkan pengirim mengirim ulang segmen hilang lebih cepat tanpa harus menunggu timer timeout habis, segera setelah menerima 3 duplicate ACK."
+      },
+      {
+        id: "TCP-30",
+        categories: ["tcp"],
+        sourceLabel: "TCP #30",
+        question: "Apa fungsi flag SYN pada TCP?",
+        options: [
+          "Menghapus data yang diterima.",
+          "Menutup koneksi TCP.",
+          "Mengonfirmasi bahwa seluruh data telah diterima.",
+          "Memulai proses pembentukan koneksi TCP dan menyinkronkan nomor urut."
+        ],
+        answer: 3,
+        explanation: "Flag SYN (Synchronize) digunakan pada langkah awal Three-Way Handshake untuk membuka koneksi dan menyinkronkan Initial Sequence Number (ISN)."
+      },
+      {
+        id: "TCP-31",
+        categories: ["tcp"],
+        sourceLabel: "TCP #31",
+        question: "Apa yang dimaksud dengan komunikasi full-duplex pada TCP?",
+        options: [
+          "Data dapat dikirim dan diterima secara bersamaan dalam dua arah.",
+          "Data harus dikirim secara bergantian menggunakan UDP.",
+          "Data hanya dapat dikirim dari client ke server.",
+          "Data hanya dapat dikirim dari server ke client."
+        ],
+        answer: 0,
+        explanation: "Full-duplex berarti dalam satu koneksi TCP yang sama, kedua host dapat mengirim dan menerima data secara simultan di kedua arah."
+      },
+      {
+        id: "TCP-32",
+        categories: ["tcp"],
+        sourceLabel: "TCP #32",
+        question: "Urutan pesan yang benar dalam proses Three-Way Handshake adalah ...",
+        options: [
+          "FIN, SYN, ACK.",
+          "SYN, ACK, FIN.",
+          "SYN, SYN-ACK, ACK.",
+          "ACK, FIN, SYN."
+        ],
+        answer: 2,
+        explanation: "Client mengirim SYN, server membalas dengan SYN-ACK, lalu client mengonfirmasi dengan ACK — setelah itu koneksi TCP resmi terbentuk."
+      },
+      {
+        id: "TCP-33",
+        categories: ["tcp"],
+        sourceLabel: "TCP #33",
+        question: "Mengapa TCP menggunakan EstimatedRTT dibandingkan hanya menggunakan satu nilai SampleRTT?",
+        options: [
+          "Karena SampleRTT dapat berubah-ubah sehingga diperlukan estimasi yang lebih stabil.",
+          "Karena SampleRTT selalu bernilai nol.",
+          "Karena SampleRTT hanya digunakan pada UDP.",
+          "Karena EstimatedRTT digunakan untuk menentukan nomor urut data."
+        ],
+        answer: 0,
+        explanation: "SampleRTT berfluktuasi mengikuti kepadatan router dan beban jaringan, sehingga TCP memakai rata-rata tertimbang eksponensial (EstimatedRTT) agar estimasi lebih halus dan stabil."
+      },
+      {
+        id: "TCP-34",
+        categories: ["tcp"],
+        sourceLabel: "TCP #34",
+        question: "Apa yang dimaksud dengan Congestion Control?",
+        options: [
+          "Mekanisme untuk mempercepat kinerja prosesor.",
+          "Mekanisme untuk mengendalikan jumlah data yang dikirim agar jaringan tidak mengalami penumpukan.",
+          "Mekanisme untuk mengatur jumlah port pada komputer.",
+          "Mekanisme untuk mengatur ukuran file yang dikirim."
+        ],
+        answer: 1,
+        explanation: "Congestion Control membatasi laju pengiriman data dari pengirim supaya jaringan tidak kelebihan beban dan mengalami kemacetan (penumpukan paket di router)."
+      },
+      {
+        id: "TCP-35",
+        categories: ["tcp"],
+        sourceLabel: "TCP #35",
+        question: "Apa fungsi timer pada mekanisme reliable data transfer TCP?",
+        options: [
+          "Mendeteksi kemungkinan kehilangan segmen melalui mekanisme timeout.",
+          "Mengatur ukuran file.",
+          "Membatasi jumlah perangkat yang terhubung.",
+          "Menentukan alamat IP."
+        ],
+        answer: 0,
+        explanation: "Timer retransmission berjalan saat segmen dikirim; bila timer habis sebelum ACK tiba, TCP mendeteksi kemungkinan paket hilang dan mengirimnya ulang."
+      },
+      {
+        id: "TCP-36",
+        categories: ["tcp"],
+        sourceLabel: "TCP #36",
+        question: "Jika Receiver Window bernilai 4000 byte, apa artinya?",
+        options: [
+          "Ukuran header TCP menjadi 4000 byte.",
+          "Penerima menginformasikan bahwa kapasitas penerimaan yang tersedia adalah 4000 byte.",
+          "Pengirim harus mengirim tepat 4000 segmen.",
+          "Koneksi TCP akan berakhir setelah 4000 detik."
+        ],
+        answer: 1,
+        explanation: "Receiver Window (rwnd) = 4000 byte berarti penerima saat ini memiliki ruang kosong sebesar 4000 byte di receive buffer untuk menampung data baru."
+      },
+      {
+        id: "TCP-37",
+        categories: ["tcp"],
+        sourceLabel: "TCP #37",
+        question: "TCP merupakan protokol transport yang bersifat connection-oriented. Apa maksud dari istilah tersebut?",
+        options: [
+          "Setiap paket dikirim melalui jalur yang berbeda.",
+          "Data dikirim secara acak tanpa urutan tertentu.",
+          "Komunikasi harus melalui proses pembentukan koneksi sebelum pengiriman data.",
+          "Data dikirim tanpa perlu mengetahui alamat tujuan."
+        ],
+        answer: 2,
+        explanation: "Connection-oriented mengharuskan kedua host melakukan handshake (Three-Way Handshake) untuk menyiapkan state dan buffer koneksi sebelum data aplikasi dikirim."
+      },
+      {
+        id: "TCP-38",
+        categories: ["tcp"],
+        sourceLabel: "TCP #38",
+        question: "Berapa jumlah tahapan utama dalam proses Three-Way Handshake TCP?",
+        options: [
+          "Dua tahap.",
+          "Satu tahap.",
+          "Tiga tahap.",
+          "Empat tahap."
+        ],
+        answer: 2,
+        explanation: "Sesuai namanya, Three-Way Handshake terdiri atas tiga tahap pertukaran pesan: (1) SYN, (2) SYN-ACK, dan (3) ACK."
+      },
+      {
+        id: "TCP-39",
+        categories: ["tcp"],
+        sourceLabel: "TCP #39",
+        question: "Mengapa TCP menggunakan nomor urut atau Sequence Number?",
+        options: [
+          "Untuk mengidentifikasi nomor port pengirim.",
+          "Untuk mengidentifikasi urutan byte sehingga data dapat disusun kembali dengan benar.",
+          "Untuk mengatur ukuran buffer penerima.",
+          "Untuk menentukan alamat IP tujuan."
+        ],
+        answer: 1,
+        explanation: "Paket dapat tiba tidak berurutan di jaringan IP; Sequence Number memungkinkan penerima mengurutkan kembali byte-byte data dan mendeteksi byte yang hilang atau duplikat."
+      },
+      {
+        id: "TCP-40",
+        categories: ["tcp"],
+        sourceLabel: "TCP #40",
+        question: "TCP biasanya digunakan oleh aplikasi berikut, kecuali ...",
+        options: [
+          "SMTP.",
+          "FTP.",
+          "HTTP/HTTPS.",
+          "Aplikasi yang secara khusus menggunakan UDP untuk komunikasi datanya."
+        ],
+        answer: 3,
+        explanation: "SMTP, FTP, dan HTTP/HTTPS (HTTP/1.1 & HTTP/2) menggunakan TCP demi keandalan data, sedangkan aplikasi khusus UDP (seperti streaming real-time tertentu atau query DNS standar) menggunakan UDP."
+      },
+      {
+        id: "TCP-41",
+        categories: ["tcp"],
+        sourceLabel: "TCP #41",
+        question: "Apa yang dapat terjadi apabila pengirim mengirimkan data melebihi kapasitas buffer penerima?",
+        options: [
+          "Kecepatan jaringan selalu meningkat.",
+          "Semua data akan langsung diterima.",
+          "Koneksi otomatis berubah menjadi UDP.",
+          "Buffer penerima dapat mengalami kelebihan kapasitas sehingga penerimaan data terganggu."
+        ],
+        answer: 3,
+        explanation: "Jika pengirim terlalu cepat melebihi kapasitas buffer penerima, terjadi buffer overflow sehingga data yang baru tiba terpaksa dibuang (dropped). Itulah mengapa Flow Control diperlukan."
+      },
+      {
+        id: "TCP-42",
+        categories: ["tcp"],
+        sourceLabel: "TCP #42",
+        question: "Sebuah komputer mengirim segmen TCP dengan Sequence Number 1000 dan panjang data 500 byte. Jika seluruh byte diterima dengan benar, berapakah Acknowledgment Number berikutnya yang dikirim penerima?",
+        options: [
+          "1501.",
+          "1500.",
+          "500.",
+          "1000."
+        ],
+        answer: 1,
+        explanation: "Byte yang dikirim adalah nomor 1000 sampai 1499 (total 500 byte). Maka byte berikutnya yang diharapkan penerima adalah 1000 + 500 = 1500."
+      },
+      {
+        id: "TCP-43",
+        categories: ["tcp"],
+        sourceLabel: "TCP #43",
+        question: "Apa tujuan utama dari Flow Control pada TCP?",
+        options: [
+          "Mencegah pengirim mengirim data lebih cepat daripada kemampuan penerima untuk menampungnya.",
+          "Memastikan semua perangkat menggunakan port yang sama.",
+          "Mencegah router mengalami kerusakan.",
+          "Mengatur alamat IP pengirim."
+        ],
+        answer: 0,
+        explanation: "Flow Control menyelaraskan kecepatan kirim pengirim dengan kecepatan baca aplikasi dan kapasitas buffer penerima agar tidak terjadi overflow."
+      },
+      {
+        id: "TCP-44",
+        categories: ["tcp"],
+        sourceLabel: "TCP #44",
+        question: "Apa yang dimaksud dengan Receiver Window (rwnd)?",
+        options: [
+          "Waktu yang dibutuhkan untuk menerima ACK.",
+          "Jumlah router yang dilewati paket.",
+          "Jumlah data yang telah hilang selama pengiriman.",
+          "Kapasitas buffer penerima yang masih tersedia untuk menerima data."
+        ],
+        answer: 3,
+        explanation: "Receiver Window (rwnd) menyatakan sisa ruang kosong pada receive buffer di sisi penerima yang dikirimkan melalui header TCP kepada pengirim."
+      },
+      {
+        id: "TCP-45",
+        categories: ["tcp"],
+        sourceLabel: "TCP #45",
+        question: "Apa penyebab utama terjadinya congestion pada jaringan?",
+        options: [
+          "Jumlah port pada komputer terlalu banyak.",
+          "Penggunaan kabel jaringan yang terlalu pendek.",
+          "Jumlah data yang dikirim ke jaringan melebihi kapasitas jaringan untuk meneruskannya.",
+          "Semua komputer memiliki alamat IP berbeda."
+        ],
+        answer: 2,
+        explanation: "Congestion muncul ketika terlalu banyak sumber mengirim data terlalu cepat sehingga melampaui kapasitas link dan antrean router."
+      },
+      {
+        id: "TCP-46",
+        categories: ["tcp"],
+        sourceLabel: "TCP #46",
+        question: "Sebelum dua perangkat bertukar data menggunakan TCP, keduanya harus melakukan proses ...",
+        options: [
+          "Three-way handshake.",
+          "File transfer.",
+          "DNS lookup.",
+          "Four-way routing."
+        ],
+        answer: 0,
+        explanation: "TCP wajib membangun koneksi terlebih dahulu melalui Three-Way Handshake (SYN, SYN-ACK, ACK) sebelum pertukaran data berlangsung."
+      },
+      {
+        id: "TCP-47",
+        categories: ["tcp"],
+        sourceLabel: "TCP #47",
+        question: "Apa fungsi utama field Checksum pada segmen TCP?",
+        options: [
+          "Mendeteksi kemungkinan kesalahan pada segmen TCP.",
+          "Mengatur urutan pembentukan koneksi.",
+          "Mengatur ukuran congestion window.",
+          "Menentukan alamat IP tujuan."
+        ],
+        answer: 0,
+        explanation: "Checksum pada header TCP digunakan untuk mendeteksi adanya kerusakan/perubahan bit (bit error) pada header maupun payload selama transmisi."
+      },
+      {
+        id: "TCP-48",
+        categories: ["tcp"],
+        sourceLabel: "TCP #48",
+        question: "Apa perbedaan utama antara Flow Control dan Congestion Control?",
+        options: [
+          "Keduanya memiliki fungsi yang sama.",
+          "Flow Control mengatur alamat IP, sedangkan Congestion Control mengatur port.",
+          "Flow Control hanya digunakan oleh UDP, sedangkan Congestion Control hanya digunakan oleh IP.",
+          "Flow Control melindungi penerima dari kelebihan data, sedangkan Congestion Control membantu mencegah jaringan mengalami penumpukan."
+        ],
+        answer: 3,
+        explanation: "Flow Control adalah kendali end-to-end demi kapasitas buffer penerima, sedangkan Congestion Control adalah kendali laju kirim demi kesehatan dan kapasitas jaringan secara keseluruhan."
+      },
+      {
+        id: "TCP-49",
+        categories: ["tcp"],
+        sourceLabel: "TCP #49",
+        question: "Apa yang umumnya terjadi pada Congestion Window ketika TCP mendeteksi kehilangan paket melalui mekanisme timeout?",
+        options: [
+          "Congestion Window dikurangi secara drastis, dan pada TCP Reno klasik biasanya kembali ke satu MSS untuk memulai Slow Start.",
+          "Congestion Window langsung menjadi tak terbatas.",
+          "Congestion Window selalu tetap sama.",
+          "Koneksi otomatis berubah menjadi full-duplex."
+        ],
+        answer: 0,
+        explanation: "Timeout menandakan kemacetan berat; pada TCP Reno klasik, ssthresh diset menjadi setengah cwnd saat itu dan cwnd direset kembali ke 1 MSS untuk memulai ulang fase Slow Start."
+      },
+      {
+        id: "TCP-50",
+        categories: ["tcp"],
+        sourceLabel: "TCP #50",
+        question: "Mengapa TCP menggunakan mekanisme Additive Increase Multiplicative Decrease (AIMD)?",
+        options: [
+          "Untuk mengirim seluruh data dalam satu segmen.",
+          "Untuk menghilangkan kebutuhan acknowledgment.",
+          "Untuk meningkatkan penggunaan kapasitas jaringan secara bertahap dan mengurangi laju pengiriman secara signifikan ketika terdeteksi congestion.",
+          "Untuk menghindari penggunaan sequence number."
+        ],
+        answer: 2,
+        explanation: "AIMD menaikkan laju secara bertahap (+1 MSS/RTT) untuk mencari bandwidth tersedia dan langsung memotong setengah saat loss terdeteksi agar kemacetan cepat mereda dan bandwidth terbagi adil."
+      },
+
+      // ==================== UTS JARINGAN KOMPUTER (20 SOAL) ====================
+      {
+        id: "UTS-01",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #1 (Asli #7)",
+        question: "Tujuan utama penggunaan arsitektur jaringan berlapis adalah ....",
+        options: [
+          "Memperbesar ukuran file",
+          "Membatasi jumlah komputer dalam jaringan",
+          "Membagi fungsi komunikasi menjadi beberapa bagian",
+          "Menghilangkan seluruh protokol jaringan"
+        ],
+        answer: 2,
+        explanation: "Arsitektur jaringan berlapis membagi proses komunikasi menjadi beberapa lapisan. Setiap lapisan memiliki fungsi dan tanggung jawab masing-masing sehingga komunikasi lebih terstruktur dan mudah dikelola."
+      },
+      {
+        id: "UTS-02",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #2 (Asli #17)",
+        question: "Tujuan utama penggunaan Content Delivery Network (CDN) adalah ....",
+        options: [
+          "Mengubah protokol HTTP menjadi UDP",
+          "Menyediakan konten dari server yang lokasinya lebih dekat dengan pengguna",
+          "Menghapus seluruh server pusat",
+          "Membatasi jumlah pengguna internet"
+        ],
+        answer: 1,
+        explanation: "CDN menyimpan salinan konten di beberapa server yang tersebar di berbagai lokasi. Pengguna dapat mengakses konten dari server terdekat sehingga waktu akses lebih cepat dan latensi berkurang."
+      },
+      {
+        id: "UTS-03",
+        categories: ["uts", "transport"],
+        sourceLabel: "UTS JK #3 & Transport #8",
+        question: "Keuntungan utama teknologi video streaming adalah ....",
+        options: [
+          "Video dapat diputar saat data masih diterima",
+          "Video tidak membutuhkan jaringan komputer",
+          "Video hanya dapat dijalankan melalui kabel",
+          "Video harus diunduh seluruhnya terlebih dahulu"
+        ],
+        answer: 0,
+        explanation: "Video streaming memungkinkan video diputar tanpa menunggu seluruh file selesai diunduh. Data video diterima dan diputar secara bertahap."
+      },
+      {
+        id: "UTS-04",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #4 (Asli #8)",
+        question: "Salah satu tujuan utama keamanan jaringan adalah ....",
+        options: [
+          "Mengurangi jumlah perangkat komputer",
+          "Meningkatkan ukuran paket data",
+          "Melindungi data dari akses yang tidak sah",
+          "Mengubah seluruh alamat IP"
+        ],
+        answer: 2,
+        explanation: "Keamanan jaringan bertujuan menjaga kerahasiaan data agar tidak dapat diakses, dicuri, atau digunakan oleh pihak yang tidak memiliki izin."
+      },
+      {
+        id: "UTS-05",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #5 (Asli #12)",
+        question: "Karakteristik koneksi HTTP non-persistent adalah ....",
+        options: [
+          "Tidak menggunakan protokol transport",
+          "Tidak memerlukan komunikasi client-server",
+          "Membuat koneksi TCP baru untuk setiap objek yang diminta",
+          "Menggunakan satu koneksi untuk seluruh sesi komunikasi"
+        ],
+        answer: 2,
+        explanation: "HTTP non-persistent menggunakan koneksi TCP yang berbeda untuk setiap objek. Setelah satu objek selesai dikirim, koneksi TCP ditutup."
+      },
+      {
+        id: "UTS-06",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #6 (Asli #14)",
+        question: "Protokol yang digunakan untuk mengirimkan surat elektronik (email) adalah ....",
+        options: [
+          "FTP",
+          "DHCP",
+          "SMTP",
+          "DNS"
+        ],
+        answer: 2,
+        explanation: "SMTP (Simple Mail Transfer Protocol) digunakan untuk mengirimkan email dari pengirim ke server email maupun antarserver email."
+      },
+      {
+        id: "UTS-07",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #7 (Asli #4)",
+        question: "Pada teknik packet switching, data dikirimkan dengan cara ....",
+        options: [
+          "Mengirimkan data tanpa membaginya",
+          "Membagi data menjadi paket-paket kecil",
+          "Menggunakan satu jalur khusus selama komunikasi",
+          "Menghubungkan perangkat secara langsung"
+        ],
+        answer: 1,
+        explanation: "Pada packet switching, data dipecah menjadi paket-paket kecil sebelum dikirimkan melalui jaringan. Paket diteruskan menuju perangkat tujuan dan disusun kembali menjadi data utuh."
+      },
+      {
+        id: "UTS-08",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #8 (Asli #13)",
+        question: "Fungsi utama cookies pada HTTP adalah ....",
+        options: [
+          "Mengubah alamat IP menjadi MAC Address",
+          "Menghapus riwayat komunikasi jaringan",
+          "Mempercepat transmisi kabel",
+          "Menyimpan informasi untuk mengenali atau mempertahankan status pengguna"
+        ],
+        answer: 3,
+        explanation: "Cookies menyimpan informasi kecil pada browser, seperti identitas sesi (session ID) atau preferensi pengguna. Website dapat mengenali pengguna dan mempertahankan status login atau aktivitasnya."
+      },
+      {
+        id: "UTS-09",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #9 (Asli #11)",
+        question: "Dalam konsep jaringan aplikasi, proses (process) merupakan ....",
+        options: [
+          "Program yang sedang dijalankan pada suatu perangkat",
+          "Perangkat keras penghubung jaringan",
+          "Kabel yang menghubungkan komputer",
+          "Alamat fisik sebuah komputer"
+        ],
+        answer: 0,
+        explanation: "Process adalah program yang sedang dieksekusi pada suatu perangkat. Proses ini dapat berkomunikasi dengan proses lain melalui jaringan."
+      },
+      {
+        id: "UTS-10",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #10 (Asli #3)",
+        question: "Fungsi utama jaringan akses (access network) adalah ....",
+        options: [
+          "Menghapus paket yang dikirimkan",
+          "Mengatur seluruh aplikasi pengguna",
+          "Menghubungkan perangkat pengguna ke jaringan internet",
+          "Menyimpan semua data internet"
+        ],
+        answer: 2,
+        explanation: "Access network menghubungkan perangkat pengguna ke jaringan internet melalui media kabel maupun nirkabel."
+      },
+      {
+        id: "UTS-11",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #11 (Asli #2)",
+        question: "Dalam jaringan komputer, protokol merupakan ....",
+        options: [
+          "Aplikasi untuk mengolah informasi",
+          "Perangkat untuk menyimpan data",
+          "Aturan yang mengatur komunikasi antarperangkat",
+          "Media untuk menghubungkan komputer"
+        ],
+        answer: 2,
+        explanation: "Protokol jaringan adalah sekumpulan aturan dan standar yang mengatur bagaimana perangkat saling berkomunikasi dan bertukar data."
+      },
+      {
+        id: "UTS-12",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #12 (Asli #9)",
+        question: "Lapisan transport berperan dalam menyediakan komunikasi antara ....",
+        options: [
+          "Dua kabel jaringan",
+          "Dua perangkat keras penyimpanan",
+          "Dua media transmisi",
+          "Proses aplikasi pada perangkat yang berbeda"
+        ],
+        answer: 3,
+        explanation: "Lapisan transport menyediakan komunikasi end-to-end antara proses aplikasi yang berjalan pada perangkat berbeda. Contohnya TCP dan UDP."
+      },
+      {
+        id: "UTS-13",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #13 (Asli #1)",
+        question: "Komponen yang berperan menghubungkan beberapa jaringan komputer dan meneruskan paket data menuju tujuan adalah ....",
+        options: [
+          "Router",
+          "Keyboard",
+          "Printer",
+          "Monitor"
+        ],
+        answer: 0,
+        explanation: "Router menghubungkan beberapa jaringan komputer dan meneruskan paket data ke jaringan tujuan berdasarkan alamat IP."
+      },
+      {
+        id: "UTS-14",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #14 (Asli #5)",
+        question: "Istilah throughput dalam jaringan komputer menunjukkan ....",
+        options: [
+          "Kecepatan data yang berhasil diterima",
+          "Jumlah perangkat dalam jaringan",
+          "Jarak antara dua perangkat",
+          "Waktu untuk membuat koneksi"
+        ],
+        answer: 0,
+        explanation: "Throughput adalah jumlah atau kecepatan data yang berhasil ditransfer dan diterima dalam periode waktu tertentu, biasanya diukur dalam bps."
+      },
+      {
+        id: "UTS-15",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #15 (Asli #19)",
+        question: "Bagian yang umumnya terdapat dalam pesan permintaan HTTP (HTTP request) adalah ....",
+        options: [
+          "Alamat MAC dan checksum TCP saja",
+          "Request line, header, dan bagian body jika diperlukan",
+          "Tabel routing dan alamat subnet",
+          "Informasi konfigurasi router"
+        ],
+        answer: 1,
+        explanation: "HTTP request umumnya terdiri dari request line (metode, URL, versi HTTP), header, serta body jika diperlukan, misalnya pada metode POST."
+      },
+      {
+        id: "UTS-16",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #16 (Asli #16)",
+        question: "Dalam arsitektur Peer-to-Peer (P2P), setiap komputer yang terlibat dapat berperan sebagai ....",
+        options: [
+          "Server pusat saja",
+          "Perangkat penerima saja",
+          "Client sekaligus server",
+          "Router utama saja"
+        ],
+        answer: 2,
+        explanation: "Dalam arsitektur P2P, setiap komputer dapat menjadi client yang meminta layanan sekaligus server yang menyediakan layanan atau berbagi sumber daya."
+      },
+      {
+        id: "UTS-17",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #17 (Asli #10)",
+        question: "Urutan lapisan protokol Internet dari lapisan aplikasi menuju lapisan fisik adalah ....",
+        options: [
+          "Transport, Application, Link, Network, Physical",
+          "Network, Link, Transport, Application, Physical",
+          "Physical, Link, Network, Transport, Application",
+          "Application, Transport, Network, Link, Physical"
+        ],
+        answer: 3,
+        explanation: "Urutannya adalah Application, Transport, Network, Link, lalu Physical."
+      },
+      {
+        id: "UTS-18",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #18 (Asli #15)",
+        question: "Fungsi utama Domain Name System (DNS) adalah ....",
+        options: [
+          "Mengatur kecepatan koneksi internet",
+          "Membagi jaringan menjadi beberapa subnet",
+          "Menerjemahkan nama domain menjadi alamat IP",
+          "Mengenkripsi seluruh data jaringan"
+        ],
+        answer: 2,
+        explanation: "DNS menerjemahkan nama domain, seperti google.com, menjadi alamat IP agar perangkat dapat menemukan server tujuan."
+      },
+      {
+        id: "UTS-19",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #19 (Asli #6)",
+        question: "Proses encapsulation dalam komunikasi jaringan adalah ....",
+        options: [
+          "Menambahkan informasi kontrol pada data di setiap lapisan",
+          "Mengubah alamat IP menjadi alamat fisik",
+          "Menghentikan proses komunikasi jaringan",
+          "Menghapus seluruh informasi dari paket"
+        ],
+        answer: 0,
+        explanation: "Encapsulation adalah proses penambahan informasi kontrol (header, dan pada lapisan tertentu trailer) pada data di setiap lapisan protokol sebelum dikirim."
+      },
+      {
+        id: "UTS-20",
+        categories: ["uts"],
+        sourceLabel: "UTS JK #20 (Asli #18)",
+        question: "Teknologi Dynamic Adaptive Streaming over HTTP (DASH) memungkinkan ....",
+        options: [
+          "Penyesuaian kualitas video berdasarkan kondisi jaringan",
+          "Pengubahan video menjadi alamat IP",
+          "Penghapusan video secara otomatis",
+          "Pengiriman video tanpa koneksi internet"
+        ],
+        answer: 0,
+        explanation: "DASH memungkinkan kualitas video menyesuaikan kondisi jaringan dan kecepatan internet. Jika koneksi melambat, kualitas video dapat diturunkan agar pemutaran tetap lancar."
+      },
+
+      // ==================== LAPISAN TRANSPORT (9 SOAL UNIK + UTS-03 = 10 SOAL) ====================
+      {
+        id: "TRP-01",
+        categories: ["transport"],
+        sourceLabel: "Transport #1",
+        question: "Tujuan utama congestion control adalah ....",
+        options: [
+          "Mengatur ukuran layar komputer",
+          "Mengubah alamat MAC menjadi IP",
+          "Menghentikan seluruh komunikasi jaringan",
+          "Mengendalikan laju pengiriman agar jaringan tidak mengalami kemacetan berlebihan"
+        ],
+        answer: 3,
+        explanation: "Congestion control mengatur kecepatan pengiriman segmen ke jaringan agar antrean router tidak meluap dan kemacetan berlebihan dapat dihindari."
+      },
+      {
+        id: "TRP-02",
+        categories: ["transport"],
+        sourceLabel: "Transport #2",
+        question: "Fungsi flow control pada TCP adalah ....",
+        options: [
+          "Menghapus data yang sudah diterima",
+          "Menentukan alamat IP tujuan",
+          "Mempercepat kerja perangkat keras",
+          "Mencegah pengirim mengirimkan data melebihi kemampuan penerima"
+        ],
+        answer: 3,
+        explanation: "Flow control memastikan pengirim tidak membanjiri receive buffer penerima melampaui kapasitas yang sanggup ditampung."
+      },
+      {
+        id: "TRP-03",
+        categories: ["transport"],
+        sourceLabel: "Transport #3",
+        question: "Perbedaan utama lapisan transport dan lapisan network adalah ....",
+        options: [
+          "Transport mengelola perangkat keras, network mengelola aplikasi",
+          "Transport mengatur alamat MAC, network mengatur file",
+          "Transport menyediakan komunikasi antarproses, network mengantarkan paket antarhost",
+          "Transport mengatur kabel, network mengatur aplikasi"
+        ],
+        answer: 2,
+        explanation: "Lapisan network (IP) menyediakan komunikasi logis antarhost (perangkat), sedangkan lapisan transport (TCP/UDP) memperluasnya menjadi komunikasi logis antarproses aplikasi."
+      },
+      {
+        id: "TRP-04",
+        categories: ["transport"],
+        sourceLabel: "Transport #4",
+        question: "Tujuan utama Reliable Data Transfer adalah ....",
+        options: [
+          "Memastikan data diterima dengan benar sesuai mekanisme keandalan",
+          "Mengurangi jumlah aplikasi jaringan",
+          "Mengubah semua data menjadi sinyal analog",
+          "Memperbesar kapasitas penyimpanan"
+        ],
+        answer: 0,
+        explanation: "Reliable Data Transfer bertujuan menjamin integritas dan kelengkapan data yang dikirim melalui mekanisme deteksi error, ACK, sequence number, dan retransmission."
+      },
+      {
+        id: "TRP-05",
+        categories: ["transport"],
+        sourceLabel: "Transport #5",
+        question: "Fungsi multiplexing dan demultiplexing pada lapisan transport adalah ....",
+        options: [
+          "Mengatur pemasangan kabel jaringan",
+          "Mengubah sinyal digital menjadi analog",
+          "Mengelola pengiriman dan penerimaan data dari berbagai proses aplikasi",
+          "Menghapus alamat sumber dan tujuan"
+        ],
+        answer: 2,
+        explanation: "Multiplexing mengumpulkan data dari berbagai socket aplikasi untuk dikirim ke lapisan network, sedangkan demultiplexing menyalurkan segmen masuk ke socket aplikasi tujuan berdasarkan nomor port."
+      },
+      {
+        id: "TRP-06",
+        categories: ["transport"],
+        sourceLabel: "Transport #6",
+        question: "Dalam proses pengakhiran koneksi TCP, salah satu mekanisme yang digunakan adalah ....",
+        options: [
+          "DNS query",
+          "Pertukaran segmen FIN dan ACK",
+          "IP fragmentation",
+          "Protokol ARP"
+        ],
+        answer: 1,
+        explanation: "Penutupan koneksi TCP dilakukan secara teratur melalui pertukaran segmen dengan flag FIN dan ACK dari kedua pihak (four-way termination)."
+      },
+      {
+        id: "TRP-07",
+        categories: ["transport"],
+        sourceLabel: "Transport #7",
+        question: "Fungsi checksum pada segmen UDP adalah ....",
+        options: [
+          "Menghitung jumlah perangkat pengguna",
+          "Mengatur jalur terbaik jaringan",
+          "Membantu mendeteksi kesalahan data selama transmisi",
+          "Menentukan alamat tujuan perangkat"
+        ],
+        answer: 2,
+        explanation: "Checksum UDP digunakan untuk memeriksa apakah terjadi perubahan bit (error) pada segmen UDP saat melewati jaringan."
+      },
+      {
+        id: "TRP-09",
+        categories: ["transport"],
+        sourceLabel: "Transport #9",
+        question: "Karakteristik utama protokol UDP adalah ....",
+        options: [
+          "Selalu melakukan pengiriman ulang paket yang hilang",
+          "Menjamin seluruh paket sampai secara berurutan",
+          "Selalu menggunakan koneksi tiga tahap",
+          "Tidak memerlukan pembentukan koneksi sebelum pengiriman"
+        ],
+        answer: 3,
+        explanation: "UDP bersifat connectionless (tidak ada handshake sebelum kirim data), ringan, dan ber-overhead rendah, tanpa jaminan urutan maupun pengiriman ulang otomatis."
+      },
+      {
+        id: "TRP-10",
+        categories: ["transport"],
+        sourceLabel: "Transport #10",
+        question: "Proses pembentukan koneksi TCP dikenal dengan istilah ....",
+        options: [
+          "Packet switching",
+          "Two-way handshake",
+          "Three-way handshake",
+          "Four-way routing"
+        ],
+        answer: 2,
+        explanation: "TCP membangun koneksi melalui Three-Way Handshake yang terdiri dari tiga tahap pertukaran segmen: SYN, SYN-ACK, dan ACK."
+      }
+    ];
+
+    const CATEGORY_META = {
+      all: { label: "Semua Soal", desc: "Gabungan 3 modul (1 duplikat digabung)" },
+      tcp: { label: "Latihan TCP", desc: "Kumpulan 50 Soal Latihan TCP" },
+      uts: { label: "Latihan UTS JK", desc: "20 Soal Latihan UTS Jaringan Komputer" },
+      transport: { label: "Lapisan Transport", desc: "10 Soal Lapisan Transport" }
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem("jk_quiz_theme_v1"); } catch {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+    function getTheme() {
+      return document.documentElement.getAttribute("data-theme") || "light";
+    }
+    function toggleTheme() {
+      const next = getTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("jk_quiz_theme_v1", next); } catch {}
+      render();
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDuration(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function getPoolByCategory(cat) {
+      if (cat === "all") return QUESTION_BANK;
+      return QUESTION_BANK.filter(q => q.categories.includes(cat));
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem("jk_quiz_stats_v1");
+        return raw ? JSON.parse(raw) : { attempts: 0, bestPct: null, lastPct: null };
+      } catch {
+        return { attempts: 0, bestPct: null, lastPct: null };
+      }
+    }
+
+    function saveHistory(pct) {
+      try {
+        const cur = loadHistory();
+        const next = {
+          attempts: (cur.attempts || 0) + 1,
+          bestPct: cur.bestPct === null ? pct : Math.max(cur.bestPct, pct),
+          lastPct: pct
+        };
+        localStorage.setItem("jk_quiz_stats_v1", JSON.stringify(next));
+      } catch {}
+    }
+
+    const state = {
+      screen: "setup",
+      config: {
+        category: "all",
+        count: "all",
+        mode: "practice",
+        shuffleQuestions: true,
+        shuffleOptions: true
+      },
+      items: [],
+      currentIndex: 0,
+      answers: {},
+      flagged: {},
+      showNav: false,
+      showConfirmFinish: false,
+      reviewFilter: "all",
+      startedAt: null,
+      elapsedSec: 0,
+      timerHandle: null,
+      sessionLabel: ""
+    };
+
+    function stopTimer() {
+      if (state.timerHandle) {
+        clearInterval(state.timerHandle);
+        state.timerHandle = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startedAt = Date.now();
+      state.elapsedSec = 0;
+      state.timerHandle = setInterval(() => {
+        state.elapsedSec = Math.floor((Date.now() - state.startedAt) / 1000);
+        const el = document.getElementById("timer-readout");
+        if (el) el.textContent = formatDuration(state.elapsedSec);
+      }, 1000);
+    }
+
+    function prepareQuizItems(rawList, shuffleQ, shuffleOpt) {
+      const list = shuffleQ ? shuffleArray(rawList) : rawList.slice();
+      return list.map(q => {
+        const mappedOpts = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const finalOpts = shuffleOpt ? shuffleArray(mappedOpts) : mappedOpts;
+        const correctIdx = finalOpts.findIndex(o => o.isCorrect);
+        return { ...q, displayOptions: finalOpts, correctIdx };
+      });
+    }
+
+    function startQuiz(customList, customLabel) {
+      const pool = customList || getPoolByCategory(state.config.category);
+      let prepared = prepareQuizItems(pool, state.config.shuffleQuestions, state.config.shuffleOptions);
+      if (!customList && state.config.count !== "all") {
+        prepared = prepared.slice(0, Math.min(Number(state.config.count), prepared.length));
+      }
+      state.items = prepared;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = {};
+      state.showNav = false;
+      state.showConfirmFinish = false;
+      state.reviewFilter = "all";
+      state.sessionLabel = customLabel || CATEGORY_META[state.config.category].label;
+      state.screen = "quiz";
+      startTimer();
+      render();
+    }
+
+    function computeResults() {
+      let correct = 0, wrong = 0, unanswered = 0;
+      const byCat = {
+        tcp: { label: "Latihan TCP", correct: 0, total: 0 },
+        uts: { label: "Latihan UTS JK", correct: 0, total: 0 },
+        transport: { label: "Lapisan Transport", correct: 0, total: 0 }
+      };
+      state.items.forEach((item, idx) => {
+        const chosen = state.answers[idx];
+        const isCorrect = chosen !== undefined && chosen === item.correctIdx;
+        if (chosen === undefined) unanswered++;
+        else if (isCorrect) correct++;
+        else wrong++;
+        item.categories.forEach(cat => {
+          if (byCat[cat]) {
+            byCat[cat].total++;
+            if (isCorrect) byCat[cat].correct++;
+          }
+        });
+      });
+      const total = state.items.length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      return { correct, wrong, unanswered, total, pct, byCat };
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      state.elapsedSec = state.startedAt ? Math.floor((Date.now() - state.startedAt) / 1000) : state.elapsedSec;
+      const stats = computeResults();
+      saveHistory(stats.pct);
+      state.screen = "results";
+      state.showConfirmFinish = false;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderBadges(categories) {
+      return categories.map(cat => {
+        const cls = cat === "tcp" ? "badge-tcp" : cat === "uts" ? "badge-uts" : "badge-transport";
+        const name = cat === "tcp" ? "TCP" : cat === "uts" ? "UTS JK" : "Transport";
+        return `<span class="pill ${cls}">${name}</span>`;
+      }).join(" ");
+    }
+
+    function themeButtonHtml() {
+      const dark = getTheme() === "dark";
+      return `<button type="button" class="btn btn-sm" data-action="toggle-theme" title="Ganti tema">${dark ? "☀ Terang" : "☾ Gelap"}</button>`;
+    }
+
+    function renderSetup() {
+      const poolLen = getPoolByCategory(state.config.category).length;
+      const history = loadHistory();
+      const countChoices = ["all", 10, 20, 30, 50].filter(c => c === "all" || c < poolLen);
+      if (state.config.count !== "all" && Number(state.config.count) >= poolLen) {
+        state.config.count = "all";
+      }
+      const selectedTotal = state.config.count === "all" ? poolLen : Math.min(Number(state.config.count), poolLen);
+
+      return `
+        <div class="stack-5">
+          <div class="card">
+            <div class="row-between row-top">
+              <div class="stack-2" style="flex:1; min-width: 240px;">
+                <div class="text-xs muted semibold">Bank Soal Jaringan Komputer • 79 Soal Unik • Offline Ready</div>
+                <h1 class="text-xl bold" style="margin:0;">Latihan Pilihan Ganda Acak</h1>
+                <p class="text-sm muted" style="margin:0;">
+                  Gabungan seluruh soal dari modul TCP, UTS Jaringan Komputer, dan Lapisan Transport. Urutan soal maupun pilihan A–D otomatis diacak ulang setiap sesi.
+                </p>
+              </div>
+              <div class="row" style="align-items:center;">
+                ${history.attempts > 0 ? `
+                  <div class="history-pill text-xs">
+                    <div>
+                      <div class="muted">Skor Terbaik</div>
+                      <div class="mono bold" style="font-size:15px;">${history.bestPct}%</div>
+                    </div>
+                    <div class="v-sep"></div>
+                    <div>
+                      <div class="muted">Sesi</div>
+                      <div class="mono bold" style="font-size:15px;">${history.attempts}x</div>
+                    </div>
+                  </div>
+                ` : ""}
+                ${themeButtonHtml()}
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack-4">
+            <div>
+              <div class="section-label">1. Pilih Sumber Soal</div>
+              <div class="grid-2">
+                ${Object.entries(CATEGORY_META).map(([key, meta]) => {
+                  const count = getPoolByCategory(key).length;
+                  const active = state.config.category === key;
+                  return `
+                    <button type="button" data-action="set-category" data-value="${key}" class="choice-card ${active ? "tint-primary" : ""}">
+                      <div class="row-between">
+                        <span class="semibold text-sm">${meta.label}</span>
+                        <span class="pill pill-muted mono">${count} soal</span>
+                      </div>
+                      <div class="text-xs muted" style="margin-top:4px;">${meta.desc}</div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="divider grid-2">
+              <div>
+                <div class="section-label">2. Jumlah Soal</div>
+                <div class="row" style="gap:8px;">
+                  ${countChoices.map(c => {
+                    const active = String(state.config.count) === String(c);
+                    const label = c === "all" ? `Semua (${poolLen})` : `${c} soal`;
+                    return `<button type="button" data-action="set-count" data-value="${c}" class="btn btn-sm ${active ? "btn-primary" : ""}">${label}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div>
+                <div class="section-label">3. Mode Pengerjaan</div>
+                <div class="grid-2" style="grid-template-columns: repeat(2, 1fr); gap:8px;">
+                  <button type="button" data-action="set-mode" data-value="practice" class="choice-card ${state.config.mode === "practice" ? "tint-primary" : ""}" style="padding:10px 12px;">
+                    <div class="semibold text-xs">Mode Latihan</div>
+                    <div class="text-xs muted" style="margin-top:2px;">Cek langsung + bahas</div>
+                  </button>
+                  <button type="button" data-action="set-mode" data-value="exam" class="choice-card ${state.config.mode === "exam" ? "tint-primary" : ""}" style="padding:10px 12px;">
+                    <div class="semibold text-xs">Mode Ujian</div>
+                    <div class="text-xs muted" style="margin-top:2px;">Skor & bahas di akhir</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider row" style="gap:18px;">
+              <label class="check-label">
+                <input type="checkbox" data-action="toggle-shuffle-q" ${state.config.shuffleQuestions ? "checked" : ""} />
+                <span>Acak urutan soal</span>
+              </label>
+              <label class="check-label">
+                <input type="checkbox" data-action="toggle-shuffle-opt" ${state.config.shuffleOptions ? "checked" : ""} />
+                <span>Acak urutan pilihan A–D</span>
+              </label>
+            </div>
+
+            <div>
+              <button type="button" data-action="start-quiz" class="btn btn-primary btn-full">
+                Mulai Kuis (${selectedTotal} Soal • ${state.config.mode === "practice" ? "Mode Latihan" : "Mode Ujian"})
+              </button>
+              <p class="text-xs muted" style="text-align:center; margin:8px 0 0;">
+                Shortcut keyboard: <strong>A–D</strong> / <strong>1–4</strong> untuk menjawab, <strong>← / → / Enter</strong> untuk berpindah soal.
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const total = state.items.length;
+      const idx = state.currentIndex;
+      const item = state.items[idx];
+      const chosen = state.answers[idx];
+      const isPractice = state.config.mode === "practice";
+      const isAnswered = chosen !== undefined;
+      const answeredCount = Object.keys(state.answers).length;
+
+      let liveCorrect = 0;
+      if (isPractice) {
+        Object.entries(state.answers).forEach(([k, v]) => {
+          if (state.items[Number(k)] && state.items[Number(k)].correctIdx === v) liveCorrect++;
+        });
+      }
+      const progressPct = Math.round(((idx + 1) / total) * 100);
+
+      return `
+        <div class="stack-4">
+          <div class="card stack-3" style="padding:16px 18px;">
+            <div class="row-between">
+              <div class="row">
+                <button type="button" class="btn btn-sm" data-action="go-setup">← Pengaturan</button>
+                <span class="text-xs muted semibold">${escapeHtml(state.sessionLabel)}</span>
+              </div>
+              <div class="row" style="gap:8px;">
+                ${isPractice
+                  ? `<span class="pill pill-muted mono">Benar: <strong>${liveCorrect}</strong>/${answeredCount}</span>`
+                  : `<span class="pill pill-muted mono">Terjawab: <strong>${answeredCount}</strong>/${total}</span>`}
+                <span id="timer-readout" class="mono text-xs muted">${formatDuration(state.elapsedSec)}</span>
+                <button type="button" class="btn btn-sm" data-action="toggle-nav">${state.showNav ? "Tutup Peta" : "Peta Soal"}</button>
+                ${themeButtonHtml()}
+              </div>
+            </div>
+
+            <div class="stack-2">
+              <div class="row-between text-xs muted mono">
+                <span>Soal <strong style="color:var(--foreground);">${idx + 1}</strong> dari ${total}</span>
+                <span>${progressPct}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%;"></div></div>
+            </div>
+
+            ${state.showNav ? `
+              <div class="divider stack-2">
+                <div class="row-between text-xs muted">
+                  <span>Pilih nomor untuk melompat:</span>
+                  <div class="row" style="gap:10px;">
+                    ${isPractice ? `
+                      <span class="row" style="gap:4px;"><span class="dot" style="background:var(--success);"></span>Benar</span>
+                      <span class="row" style="gap:4px;"><span class="dot" style="background:var(--error);"></span>Salah</span>
+                    ` : `
+                      <span class="row" style="gap:4px;"><span class="dot" style="background:var(--primary);"></span>Terjawab</span>
+                      <span class="row" style="gap:4px;"><span class="dot" style="background:var(--warning);"></span>Ragu</span>
+                    `}
+                  </div>
+                </div>
+                <div class="nav-grid">
+                  ${state.items.map((it, i) => {
+                    const ans = state.answers[i];
+                    let cls = "";
+                    if (isPractice && ans !== undefined) cls = ans === it.correctIdx ? "tint-success" : "tint-error";
+                    else if (!isPractice && state.flagged[i]) cls = "tint-warning";
+                    else if (!isPractice && ans !== undefined) cls = "tint-primary";
+                    return `<button type="button" data-action="jump-q" data-index="${i}" class="nav-cell mono ${cls} ${i === idx ? "is-current" : ""}">${i + 1}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="card stack-4">
+            <div class="row-between">
+              <div class="row" style="gap:8px;">
+                ${renderBadges(item.categories)}
+                <span class="mono text-xs muted">${escapeHtml(item.sourceLabel)}</span>
+              </div>
+              ${!isPractice ? `
+                <button type="button" data-action="toggle-flag" class="btn btn-sm ${state.flagged[idx] ? "tint-warning" : ""}">
+                  ${state.flagged[idx] ? "★ Ditandai Ragu" : "☆ Tandai Ragu"}
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="text-lg semibold" style="line-height:1.55;">${escapeHtml(item.question)}</div>
+
+            <div class="stack-2">
+              ${item.displayOptions.map((opt, oIdx) => {
+                const isSelected = chosen === oIdx;
+                const isCorrectOpt = oIdx === item.correctIdx;
+                let optCls = "";
+                let letterCls = "";
+                let tagHtml = "";
+
+                if (isPractice && isAnswered) {
+                  if (isCorrectOpt) {
+                    optCls = "tint-success";
+                    letterCls = "is-success";
+                    tagHtml = `<span class="text-xs semibold" style="color:var(--success);">Benar</span>`;
+                  } else if (isSelected && !isCorrectOpt) {
+                    optCls = "tint-error";
+                    letterCls = "is-error";
+                    tagHtml = `<span class="text-xs semibold" style="color:var(--error);">Pilihanmu</span>`;
+                  } else {
+                    optCls = "dimmed";
+                  }
+                } else if (!isPractice && isSelected) {
+                  optCls = "tint-primary";
+                  letterCls = "is-primary";
+                }
+
+                const dis = (isPractice && isAnswered) ? "disabled" : "";
+                return `
+                  <button type="button" data-action="select-option" data-option="${oIdx}" ${dis} class="opt-btn ${optCls}">
+                    <span class="opt-letter mono ${letterCls}">${LETTERS[oIdx]}</span>
+                    <span class="opt-text">${escapeHtml(opt.text)}</span>
+                    ${tagHtml}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            ${isPractice && isAnswered ? `
+              <div class="feedback-box ${chosen === item.correctIdx ? "tint-success" : "tint-error"} stack-2">
+                <div class="text-sm bold" style="color:${chosen === item.correctIdx ? "var(--success)" : "var(--error)"};">
+                  ${chosen === item.correctIdx ? "Jawaban Tepat!" : `Kurang Tepat — Jawaban benar: ${LETTERS[item.correctIdx]}`}
+                </div>
+                <div class="text-sm" style="line-height:1.55;">
+                  <strong>Pembahasan:</strong> ${escapeHtml(item.explanation)}
+                </div>
+              </div>
+            ` : ""}
+
+            <div class="divider row-between">
+              <button type="button" data-action="prev-q" ${idx === 0 ? "disabled" : ""} class="btn">← Sebelumnya</button>
+              <div class="row" style="gap:8px;">
+                ${idx < total - 1
+                  ? `<button type="button" data-action="next-q" class="btn btn-primary">Selanjutnya →</button>
+                     <button type="button" data-action="request-finish" class="btn">Akhiri</button>`
+                  : `<button type="button" data-action="request-finish" class="btn btn-primary">Selesai & Lihat Skor</button>`}
+              </div>
+            </div>
+
+            ${state.showConfirmFinish ? `
+              <div class="feedback-box tint-warning stack-2">
+                <div class="text-sm semibold">
+                  Masih ada ${total - answeredCount} soal yang belum dijawab. Yakin ingin mengakhiri dan menghitung skor sekarang?
+                </div>
+                <div class="row" style="gap:8px;">
+                  <button type="button" data-action="confirm-finish" class="btn btn-sm btn-primary">Ya, Selesaikan</button>
+                  <button type="button" data-action="cancel-finish" class="btn btn-sm">Lanjut Mengerjakan</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResults() {
+      const res = computeResults();
+      const wrongItems = state.items.filter((it, idx) => state.answers[idx] !== it.correctIdx);
+
+      let gradeText = "Perlu Latihan Lagi";
+      let gradeColor = "var(--error)";
+      if (res.pct >= 85) { gradeText = "Sangat Baik — Siap Ujian!"; gradeColor = "var(--success)"; }
+      else if (res.pct >= 70) { gradeText = "Cukup Baik — Tinggal Poles Sedikit!"; gradeColor = "var(--warning)"; }
+
+      const activeCats = Object.entries(res.byCat).filter(([, v]) => v.total > 0);
+      const filteredReview = state.items
+        .map((item, idx) => ({ item, idx, chosen: state.answers[idx], isCorrect: state.answers[idx] === item.correctIdx }))
+        .filter(r => state.reviewFilter === "wrong" ? !r.isCorrect : state.reviewFilter === "correct" ? r.isCorrect : true);
+
+      return `
+        <div class="stack-5">
+          <div class="card stack-4">
+            <div class="row-between row-top">
+              <div class="stack-2">
+                <div class="text-xs muted">${escapeHtml(state.sessionLabel)} • Selesai dalam ${formatDuration(state.elapsedSec)}</div>
+                <h2 class="text-xl bold" style="margin:0;">Hasil Latihan</h2>
+                <div class="text-sm semibold" style="color:${gradeColor};">${gradeText}</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mono bold" style="font-size:36px; line-height:1.1; color:${gradeColor};">${res.pct}%</div>
+                <div class="text-xs muted mono" style="margin-top:4px;">${res.correct} dari ${res.total} benar</div>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="stat-box tint-success">
+                <div class="mono bold" style="font-size:20px; color:var(--success);">${res.correct}</div>
+                <div class="text-xs muted">Benar</div>
+              </div>
+              <div class="stat-box tint-error">
+                <div class="mono bold" style="font-size:20px; color:var(--error);">${res.wrong}</div>
+                <div class="text-xs muted">Salah</div>
+              </div>
+              <div class="stat-box">
+                <div class="mono bold" style="font-size:20px;">${res.unanswered}</div>
+                <div class="text-xs muted">Kosong</div>
+              </div>
+            </div>
+
+            ${activeCats.length > 1 ? `
+              <div class="divider stack-2">
+                <div class="section-label">Akurasi per Topik</div>
+                ${activeCats.map(([, c]) => {
+                  const p = Math.round((c.correct / c.total) * 100);
+                  return `
+                    <div class="stack-2" style="gap:4px;">
+                      <div class="row-between text-xs">
+                        <span class="semibold">${c.label}</span>
+                        <span class="mono muted">${c.correct}/${c.total} (${p}%)</span>
+                      </div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${p}%;"></div></div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            ` : ""}
+
+            <div class="row" style="gap:10px;">
+              <button type="button" data-action="reshuffle-same" class="btn btn-primary" style="flex:1; min-width:170px;">Acak Ulang & Kerjakan Lagi</button>
+              ${wrongItems.length > 0 ? `<button type="button" data-action="retry-wrong" class="btn btn-secondary" style="flex:1; min-width:170px;">Ulangi Yang Salah (${wrongItems.length} Soal)</button>` : ""}
+              <button type="button" data-action="go-setup" class="btn">Ubah Pengaturan</button>
+              ${themeButtonHtml()}
+            </div>
+          </div>
+
+          <div class="card stack-4">
+            <div class="row-between">
+              <h3 class="bold" style="margin:0; font-size:16px;">Pembahasan Soal</h3>
+              <div class="row" style="gap:6px;">
+                ${[
+                  { id: "all", label: `Semua (${res.total})` },
+                  { id: "wrong", label: `Salah/Kosong (${res.wrong + res.unanswered})` },
+                  { id: "correct", label: `Benar (${res.correct})` }
+                ].map(f => `<button type="button" data-action="set-review-filter" data-value="${f.id}" class="btn btn-sm ${state.reviewFilter === f.id ? "btn-primary" : ""}">${f.label}</button>`).join("")}
+              </div>
+            </div>
+
+            ${filteredReview.length === 0 ? `
+              <div class="muted text-sm" style="text-align:center; padding:24px 0;">Tidak ada soal pada filter ini.</div>
+            ` : `
+              <div class="stack-3">
+                ${filteredReview.map(r => {
+                  const chosenText = r.chosen !== undefined ? `${LETTERS[r.chosen]}. ${r.item.displayOptions[r.chosen].text}` : "Tidak dijawab";
+                  const correctText = `${LETTERS[r.item.correctIdx]}. ${r.item.displayOptions[r.item.correctIdx].text}`;
+                  return `
+                    <div class="review-card ${r.isCorrect ? "" : "tint-error"} stack-2">
+                      <div class="row-between">
+                        <div class="row" style="gap:8px;">
+                          <span class="mono text-xs bold muted">#${r.idx + 1}</span>
+                          ${renderBadges(r.item.categories)}
+                          <span class="mono text-xs muted">${escapeHtml(r.item.sourceLabel)}</span>
+                        </div>
+                        <span class="text-xs semibold" style="color:${r.isCorrect ? "var(--success)" : "var(--error)"};">
+                          ${r.isCorrect ? "✓ Benar" : (r.chosen === undefined ? "• Kosong" : "✕ Salah")}
+                        </span>
+                      </div>
+                      <div class="text-sm semibold">${escapeHtml(r.item.question)}</div>
+                      <div class="text-xs" style="line-height:1.6;">
+                        <div class="muted">Jawabanmu: <span style="color:var(--foreground); font-weight:500;">${escapeHtml(chosenText)}</span></div>
+                        ${!r.isCorrect ? `<div style="color:var(--success);">Kunci Jawaban: <strong>${escapeHtml(correctText)}</strong></div>` : ""}
+                      </div>
+                      <div class="divider text-xs muted" style="padding-top:8px;">
+                        <strong style="color:var(--foreground);">Pembahasan:</strong> ${escapeHtml(r.item.explanation)}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      if (state.screen === "setup") app.innerHTML = renderSetup();
+      else if (state.screen === "quiz") app.innerHTML = renderQuiz();
+      else if (state.screen === "results") app.innerHTML = renderResults();
+    }
+
+    document.addEventListener("click", e => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+
+      if (action === "toggle-theme") toggleTheme();
+      else if (action === "set-category") { state.config.category = target.dataset.value; render(); }
+      else if (action === "set-count") { state.config.count = target.dataset.value; render(); }
+      else if (action === "set-mode") { state.config.mode = target.dataset.value; render(); }
+      else if (action === "start-quiz") startQuiz();
+      else if (action === "go-setup") { stopTimer(); state.screen = "setup"; render(); }
+      else if (action === "toggle-nav") { state.showNav = !state.showNav; render(); }
+      else if (action === "jump-q") { state.currentIndex = Number(target.dataset.index); state.showConfirmFinish = false; render(); }
+      else if (action === "toggle-flag") { state.flagged[state.currentIndex] = !state.flagged[state.currentIndex]; render(); }
+      else if (action === "select-option") {
+        const optIdx = Number(target.dataset.option);
+        if (state.config.mode === "practice" && state.answers[state.currentIndex] !== undefined) return;
+        state.answers[state.currentIndex] = optIdx;
+        render();
+      } else if (action === "prev-q") {
+        if (state.currentIndex > 0) { state.currentIndex--; state.showConfirmFinish = false; render(); }
+      } else if (action === "next-q") {
+        if (state.currentIndex < state.items.length - 1) { state.currentIndex++; state.showConfirmFinish = false; render(); }
+      } else if (action === "request-finish") {
+        const unanswered = state.items.length - Object.keys(state.answers).length;
+        if (unanswered > 0) { state.showConfirmFinish = true; render(); }
+        else finishQuiz();
+      } else if (action === "confirm-finish") finishQuiz();
+      else if (action === "cancel-finish") { state.showConfirmFinish = false; render(); }
+      else if (action === "reshuffle-same") startQuiz();
+      else if (action === "retry-wrong") {
+        const wrongOrig = state.items
+          .filter((it, idx) => state.answers[idx] !== it.correctIdx)
+          .map(it => QUESTION_BANK.find(q => q.id === it.id))
+          .filter(Boolean);
+        if (wrongOrig.length > 0) startQuiz(wrongOrig, `Ulangi Soal Salah (${wrongOrig.length} Soal)`);
+      } else if (action === "set-review-filter") {
+        state.reviewFilter = target.dataset.value;
+        render();
+      }
+    });
+
+    document.addEventListener("change", e => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      if (target.dataset.action === "toggle-shuffle-q") state.config.shuffleQuestions = target.checked;
+      else if (target.dataset.action === "toggle-shuffle-opt") state.config.shuffleOptions = target.checked;
+    });
+
+    document.addEventListener("keydown", e => {
+      if (state.screen !== "quiz") return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      const key = e.key.toLowerCase();
+      const keyMap = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      if (key in keyMap) {
+        if (state.config.mode === "practice" && state.answers[state.currentIndex] !== undefined) return;
+        state.answers[state.currentIndex] = keyMap[key];
+        render();
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        if (state.currentIndex < state.items.length - 1) { state.currentIndex++; state.showConfirmFinish = false; render(); }
+      } else if (e.key === "ArrowLeft") {
+        if (state.currentIndex > 0) { state.currentIndex--; state.showConfirmFinish = false; render(); }
+      }
+    });
+
+    initTheme();
+    render();
+  </script>
+</body>
+</html>
